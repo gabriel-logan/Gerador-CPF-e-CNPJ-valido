@@ -5,10 +5,13 @@ import generateCnpj2 from "./cnpjGenerator2";
 
 export type CnpjVersion = "v1" | "v2";
 
-export const CNPJ_VERSIONS: Record<string, CnpjVersion> = {
+export const CNPJ_VERSIONS: {
+  readonly V1: "v1";
+  readonly V2: "v2";
+} = {
   V1: "v1",
   V2: "v2",
-};
+} as const;
 
 /**
  * Generates a valid CNPJ according to the selected official standard.
